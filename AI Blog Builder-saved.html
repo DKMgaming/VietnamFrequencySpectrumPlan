@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vietnam's AI-Powered Airwaves: Navigating the Future of Connectivity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-color: #246db5;
+            --secondary-color: #5cadff;
+            --background-color: #ffffff;
+            --text-color: #1a1a1a;
+            --primary-text-color: #ffffff;
+        }
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+        }
+        .blog-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            background-color: #f8f8f8;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-radius: 0.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .main-content {
+            flex: 3;
+            min-width: 60%;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        }
+        .sidebar {
+            flex: 1;
+            min-width: 250px;
+            background-color: #f0f7ff;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        }
+        h1, h2, h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+        h2 {
+            font-size: 1.875rem;
+            font-weight: 600;
+            margin-top: 2rem;
+        }
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+        }
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+        ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+        strong {
+            font-weight: 700;
+        }
+        a {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+        a:hover {
+            color: var(--secondary-color);
+        }
+        .author-date {
+            font-style: italic;
+            color: #6b7280;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Chatbot Styles */
+        .chatbot-toggle-button {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background-color: var(--primary-color);
+            color: var(--primary-text-color);
+            border: none;
+            border-radius: 9999px; /* Full circle */
+            width: 3.5rem;
+            height: 3.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+            transition: background-color 0.3s ease;
+        }
+        .chatbot-toggle-button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 22rem; /* 352px */
+            height: 30rem; /* 480px */
+            background-color: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            display: none; /* Hidden by default */
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1000;
+        }
+        .chatbot-header {
+            background-color: var(--primary-color);
+            color: var(--primary-text-color);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            border-top-left-radius: 0.75rem;
+            border-top-right-radius: 0.75rem;
+        }
+        .chatbot-header h3 {
+            margin: 0;
+            color: var(--primary-text-color);
+            font-size: 1.125rem;
+        }
+        .chatbot-close-button {
+            background: none;
+            border: none;
+            color: var(--primary-text-color);
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            transition: background-color 0.2s ease;
+        }
+        .chatbot-close-button:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        .chat-messages {
+            flex-grow: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background-color: #f9fafb;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .message {
+            padding: 0.75rem 1rem;
+            border-radius: 1.25rem;
+            max-width: 80%;
+            word-wrap: break-word;
+            font-size: 0.9rem;
+        }
+        .message.user {
+            background-color: var(--secondary-color);
+            color: var(--primary-text-color);
+            align-self: flex-end;
+            border-bottom-right-radius: 0.25rem;
+        }
+        .message.bot {
+            background-color: #e0e7ff;
+            color: var(--text-color);
+            align-self: flex-start;
+            border-bottom-left-radius: 0.25rem;
+        }
+        .chat-input-container {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid #e5e7eb;
+            background-color: #f1f5f9;
+            border-bottom-left-radius: 0.75rem;
+            border-bottom-right-radius: 0.75rem;
+        }
+        .chat-input {
+            flex-grow: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 1.25rem;
+            margin-right: 0.75rem;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .chat-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(36, 109, 181, 0.2);
+        }
+        .chat-send-button {
+            background-color: var(--primary-color);
+            color: var(--primary-text-color);
+            border: none;
+            border-radius: 1.25rem;
+            padding: 0.75rem 1.25rem;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        .chat-send-button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        @media (max-width: 768px) {
+            .blog-container {
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+            }
+            .main-content, .sidebar {
+                min-width: 100%;
+                padding: 1.25rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            h3 {
+                font-size: 1.25rem;
+            }
+            .chatbot-container {
+                width: calc(100% - 2rem);
+                right: 1rem;
+                bottom: 1rem;
+                height: 70vh;
+            }
+            .chatbot-toggle-button {
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="blog-container">
+        <div class="main-content">
+            <h1>Vietnam Unveils Landmark National Radio Frequency Spectrum Plan: Paving the Way for a Digital Future</h1>
+            <p class="author-date">By AI Content Creator | October 3, 2025</p>
+
+            <p>Hanoi, Vietnam – October 3, 2025 marks a pivotal moment in Vietnam's digital transformation journey. The Prime Minister officially issued Decision No. 37/2025/QĐ-TTg, enacting the new National Radio Frequency Spectrum Plan. This strategic document replaces the outdated Decision No. 71/2013/QĐ-TTg, which served for over a decade, and sets an ambitious course for Vietnam’s telecommunications landscape.</p>
+
+            <h2>A Strategic Compass for Modern Telecommunications</h2>
+            <p>The new National Radio Frequency Spectrum Plan is more than just a regulatory update; it's a strategic foundation for Vietnam's digital infrastructure and future technologies. Its core objective is to develop a modern, synchronized, and stable long-term radio information network, meticulously aligned with international development trends. This comprehensive approach ensures that Vietnam can meet its rapidly growing information needs for socio-economic development, national defense, and security, thereby accelerating the nation's industrialization, modernization, and international economic integration.</p>
+            <p>The plan's robust framework incorporates comprehensive international commitments from the 2023 World Radiocommunication Conference (WRC-23). This global alignment is evident in the precise adjustments made to 65 frequency bands, the addition of 23 new footnotes, the modification of 77 existing footnotes, and the removal of 1 footnote. These changes ensure seamless compatibility with international frequency allocation systems, opening critical pathways for strategic technological advancements.</p>
+
+            <h2>Decoding Spectrum Management: Allocation, Allotment, and Assignment</h2>
+            <p>Understanding how radio frequencies are managed is key to appreciating this new plan. In Vietnam, spectrum management adheres to a clear three-tiered approach:</p>
+            <ul>
+                <li><strong>Frequency Allocation (Phân chia phổ tần số vô tuyến điện):</strong> This is the highest level of planning, where the entire national radio frequency spectrum is divided into broad frequency bands for various radio services. The new Decision 37/2025/QĐ-TTg primarily serves this function, outlining the purpose and general conditions for each band.</li>
+                <li><strong>Frequency Allotment (Phân bổ băng tần):</strong> This involves assigning specific frequency bands, or portions thereof, to particular radio services or telecommunication systems, along with detailed principles and conditions for their use. This step ensures different services operate without undue interference.</li>
+                <li><strong>Frequency Assignment (Ấn định tần số vô tuyến điện):</strong> At the most granular level, this is the process of granting specific organizations or individuals the right to use one or more particular frequencies or channels within an allotted band for their radio stations. This is where individual licenses are issued.</li>
+            </ul>
+            <p>This structured approach, overseen by the Ministry of Science and Technology (MST) and the Ministry of Information and Communications (MIC) in their respective roles, aims to prevent interference and maximize the efficient use of this finite, valuable resource.</p>
+
+            <h2>Powering Tomorrow: Prioritizing New Technologies</h2>
+            <p>A highlight of the new plan is its explicit prioritization of important frequency bands for emerging technologies:</p>
+            <ul>
+                <li><strong>5G and 6G (International Mobile Telecommunications - IMT):</strong> The plan designates the <strong>3400-3560 MHz</strong> and <strong>6425-7125 MHz</strong> bands for IMT, explicitly supporting the rollout of 5G and future 6G technologies. Notably, the 3400-3560 MHz band, previously used for VINASAT satellites, has been strategically reallocated for mobile broadband, mirroring spectrum policies across Europe and Asia. The 6425-7125 MHz band is already being hailed as a "golden band" for future 6G development due to its immense capacity, with early planning ensuring Vietnam remains at the forefront of global 6G deployment. Furthermore, the <strong>600 MHz band</strong>, freed up after the cessation of terrestrial digital television, is now reserved for mobile use. This low-frequency band offers extensive coverage, making it ideal for nationwide 5G/6G rollout, especially in rural and remote areas.</li>
+                <li><strong>Next-Generation Wi-Fi (Wi-Fi 6E/7):</strong> Embracing global trends, the <strong>5925-6425 MHz</strong> band is allocated for Wi-Fi 6E and Wi-Fi 7. This move will enable Vietnamese citizens and businesses to leverage new-generation, super-high-speed Wi-Fi infrastructure, crucial for broadband connectivity and digital transformation.</li>
+                <li><strong>Advanced Satellite Technology:</strong> The plan significantly boosts the development of satellite technology. The <strong>Ka band</strong> is designated for geostationary satellites (including new VINASAT systems), expanding service capacity and aligning with Vietnam’s national space technology development strategy until 2030. Critically, for the first time, regulations for <strong>non-geostationary satellites (LEO/NGSO)</strong> have been officially incorporated into the planning. This establishes a foundational premise for modern telecommunications infrastructure based on low-orbit satellites, building on Vietnam's successful piloting of systems like Starlink.</li>
+            </ul>
+
+            <h2>Beyond Connectivity: Ensuring Safety, Science, and Interference Management</h2>
+            <p>The comprehensive plan also addresses critical aspects of radio frequency usage:</p>
+            <ul>
+                <li><strong>Maritime and Aeronautical Safety:</strong> Specific frequencies are allocated to enhance safety in maritime and aeronautical sectors. For instance, <strong>7906 kHz</strong> is designated for maritime safety information (MSI), while <strong>121.500 MHz</strong> serves as a crucial aeronautical emergency frequency. The plan also adds bands for the Global Maritime Distress and Safety System (GMDSS) and satellite stations on aircraft and ships (e.g., 12.75 - 13.25 GHz). These allocations underscore Vietnam's commitment to protecting life and property.</li>
+                <li><strong>Industrial, Scientific, and Medical (ISM) Applications:</strong> The plan acknowledges and regulates ISM bands (e.g., 2.4 GHz for Bluetooth, 5.7 GHz for HIPERLAN), ensuring these essential applications can operate while managing potential interference. Devices operating in ISM bands are typically license-exempt but must tolerate interference from other ISM equipment.</li>
+                <li><strong>Radio Wave Characteristics for Efficient Use:</strong> The plan implicitly relies on a deep understanding of radio wave characteristics.
+                    <ul>
+                        <li><strong>Emission:</strong> This refers to the radiation of electromagnetic energy from a radio transmitting station, categorized by modulation type and transmitted information.</li>
+                        <li><strong>Necessary Bandwidth (Bn):</strong> This is the minimum frequency range required to transmit information at a specified quality and speed without causing undue interference.</li>
+                        <li><strong>Occupied Bandwidth (OBW):</strong> This measures the actual frequency range containing a significant percentage (e.g., 99%) of a transmission's total power. Precise management of these characteristics is vital for optimal spectrum use.</li>
+                    </ul>
+                </li>
+                <li><strong>Intelligent Interference Management:</strong> Vietnam is at the forefront of intelligent spectrum management with initiatives like the <strong>iSpectra system</strong>. Developed by the Radio Frequency Department, iSpectra transforms mobile base stations into "sensors" for real-time frequency monitoring and interference detection. This innovative system employs AI and Machine Learning to predict, classify, and localize interference sources, moving from manual intervention to data-driven, proactive management. This intelligent approach, coupled with dynamic spectrum sharing (DSS), ensures efficient utilization of the spectrum by allowing flexible allocation based on traffic demands between different technologies (e.g., 4G and 5G NR on the same band).</li>
+            </ul>
+
+            <h2>The Future is Now: Vietnam's Digital Horizon</h2>
+            <p>The issuance of Decision No. 37/2025/QĐ-TTg represents a strategic leap forward in Vietnam's management and exploitation of its radio frequency resources. It lays a robust foundation for a high-capacity, high-speed digital infrastructure, propelling digital transformation, economic growth, and social development, all while safeguarding national defense and security. As Vietnam embraces new technologies and smart spectrum sharing, it reinforces its position as a proactive player in the global digital landscape.</p>
+        </div>
+
+        <div class="sidebar">
+            <h3 class="text-lg font-semibold text-primary-color mb-4">Related Topics:</h3>
+            <ul class="list-none p-0">
+                <li class="mb-2"><a href="#" target="_blank" class="text-primary-color hover:text-secondary-color">IMT and 5G/6G in Vietnam: Future-proofing Mobile Telecommunications with Strategic Spectrum Allocation</a></li>
+                <li class="mb-2"><a href="#" target="_blank" class="text-primary-color hover:text-secondary-color">Intelligent Spectrum Management: Vietnam's iSpectra System and Dynamic Spectrum Sharing</a></li>
+                <li class="mb-2"><a href="#" target="_blank" class="text-primary-color hover:text-secondary-color">Vietnam's Space Ambitions: LEO Satellites and Indigenous Satellite Development</a></li>
+                <li class="mb-2"><a href="#" target="_blank" class="text-primary-color hover:text-secondary-color">The Role of ISM Bands in Industrial, Scientific, and Medical Applications</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Chatbot Integration -->
+    <button class="chatbot-toggle-button" id="chatbotToggle">💬</button>
+
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header" id="chatbotHeader">
+            <h3>AI Assistant</h3>
+            <button class="chatbot-close-button" id="chatbotCloseButton">X</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">Hello! How can I help you learn about Vietnam's National Radio Frequency Spectrum Plan?</div>
+        </div>
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Type your message...">
+            <button class="chat-send-button" id="chatSendButton">Send</button>
+        </div>
+    </div>
+
+    <script>
+        const chatbotToggle = document.getElementById('chatbotToggle');
+        const chatbotContainer = document.getElementById('chatbotContainer');
+        const chatbotCloseButton = document.getElementById('chatbotCloseButton');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const chatSendButton = document.getElementById('chatSendButton');
+        const webhookUrl = 'https://n8nhosting-25481040.phoai.vn/webhook/f97bd6e7-20c7-4149-a802-d7d23ab6d363/chat';
+
+        chatbotToggle.addEventListener('click', () => {
+            chatbotContainer.style.display = chatbotContainer.style.display === 'flex' ? 'none' : 'flex';
+            chatbotToggle.style.display = chatbotContainer.style.display === 'flex' ? 'none' : 'flex'; // Hide toggle button when chat is open
+            if (chatbotContainer.style.display === 'flex') {
+                chatInput.focus();
+                scrollToBottom();
+            }
+        });
+
+        chatbotCloseButton.addEventListener('click', () => {
+            chatbotContainer.style.display = 'none';
+            chatbotToggle.style.display = 'flex'; // Show toggle button when chat is closed
+        });
+
+        chatSendButton.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        function addMessage(text, sender) {
+            const messageElement = document.createElement('div');
+            messageElement.classList.add('message', sender);
+            messageElement.textContent = text;
+            chatMessages.appendChild(messageElement);
+            scrollToBottom();
+        }
+
+        function scrollToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const userMessage = chatInput.value.trim();
+            if (userMessage === '') return;
+
+            addMessage(userMessage, 'user');
+            chatInput.value = '';
+
+            try {
+                const response = await fetch(webhookUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ message: userMessage })
+                });
+
+                const data = await response.json();
+                const botResponse = data.reply || "I'm sorry, I couldn't get a response. Please try again.";
+                addMessage(botResponse, 'bot');
+            } catch (error) {
+                console.error('Error sending message to chatbot:', error);
+                addMessage("Oops! Something went wrong. Please try again later.", 'bot');
+            }
+        }
+    </script>
+</body>
+</html>
